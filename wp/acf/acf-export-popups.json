@@ -1,0 +1,169 @@
+[
+  {
+    "key": "group_65a54438ee56a",
+    "title": "PopUp",
+    "fields": [
+      {
+        "key": "field_65a54441422bb",
+        "label": "Grafika",
+        "name": "popup_image",
+        "aria-label": "",
+        "type": "image",
+        "instructions": "",
+        "required": 1,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "return_format": "array",
+        "library": "all",
+        "min_width": "",
+        "min_height": "",
+        "min_size": "",
+        "max_width": "",
+        "max_height": "",
+        "max_size": "",
+        "mime_types": "",
+        "preview_size": "medium"
+      },
+      {
+        "key": "field_65a5445d422bc",
+        "label": "Link",
+        "name": "popup_link",
+        "aria-label": "",
+        "type": "link",
+        "instructions": "",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "return_format": "array"
+      },
+      {
+        "key": "field_65a5446d422bd",
+        "label": "Wybierz lokalizację",
+        "name": "popup_show_option",
+        "aria-label": "",
+        "type": "select",
+        "instructions": "",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "choices": {
+          "main_page": "Strona główna",
+          "all": "Wszystkie",
+          "selected": "Wybrane strony"
+        },
+        "default_value": "main_page",
+        "return_format": "value",
+        "multiple": 0,
+        "allow_null": 0,
+        "ui": 0,
+        "ajax": 0,
+        "placeholder": ""
+      },
+      {
+        "key": "field_65a546ec422be",
+        "label": "Wybrane strony",
+        "name": "popup_selected_pages",
+        "aria-label": "",
+        "type": "relationship",
+        "instructions": "",
+        "required": 0,
+        "conditional_logic": [
+          [
+            {
+              "field": "field_65a5446d422bd",
+              "operator": "==",
+              "value": "selected"
+            }
+          ]
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "post_type": ["page", "magazine", "events", "article"],
+        "post_status": ["publish"],
+        "taxonomy": "",
+        "filters": ["search", "post_type", "taxonomy"],
+        "return_format": "object",
+        "min": "",
+        "max": "",
+        "elements": ""
+      },
+      {
+        "key": "field_65a54865422c0",
+        "label": "Interwał pokazywania popup'u [minuty]",
+        "name": "popup_interval",
+        "aria-label": "",
+        "type": "number",
+        "instructions": "Co ile minut ma się pokazywać popup. Ustaw wartość na 0 jeżeli chcesz by Popup pojawił się tylko raz.",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "min": 0,
+        "max": "",
+        "placeholder": "",
+        "step": "",
+        "prepend": "",
+        "append": ""
+      },
+      {
+        "key": "field_6627b2756f1e7",
+        "label": "Pokaż po raz pierwszy po [sekundach]",
+        "name": "popup_delay",
+        "aria-label": "",
+        "type": "number",
+        "instructions": "Po ilu sekundach ma się pojawić popup po raz pierwszy",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "min": 0,
+        "max": "",
+        "placeholder": "",
+        "step": 1,
+        "prepend": "",
+        "append": ""
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "popup"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0
+  }
+]
