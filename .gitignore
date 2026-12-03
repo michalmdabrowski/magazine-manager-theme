@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 app/next-env.d.ts
+
+# sekrety motywu (wzór: wp/themes/oosoft/config.sample.php)
+wp/themes/oosoft/config.php

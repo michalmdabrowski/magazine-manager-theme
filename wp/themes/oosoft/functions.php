@@ -1,5 +1,14 @@
 <?php
-require_once(__DIR__ . '/config.php');
+/**
+ * config.php is not in the repository (secrets). Load it when present.
+ * Missing constants get empty defaults in inc/config-defaults.php so the
+ * theme can boot; payments and GetResponse still need the real file.
+ * See config.sample.php and README.md.
+ */
+if (is_readable(__DIR__ . '/config.php')) {
+    require_once __DIR__ . '/config.php';
+}
+require_once __DIR__ . '/inc/config-defaults.php';
 
 require_once(ABSPATH . 'wp-admin/includes/user.php');
 require_once(ABSPATH . 'wp-admin/includes/file.php');
@@ -17,6 +26,7 @@ require_once(__DIR__ . '/acf-suggested-articles/init.php');
 require_once(__DIR__ . '/leads/init.php');
 require_once(__DIR__ . '/newsletter.php');
 require_once(__DIR__ . '/popup.php');
+require_once(__DIR__ . '/inc/classic.php');
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
     require_once(__DIR__ . '/import-command/init.php');
@@ -725,8 +735,13 @@ add_action('personal_options_update', 'update_custom_user_profile_fields');
 add_action('edit_user_profile_update', 'update_custom_user_profile_fields');
 
 add_filter( 'preview_post_link', 'the_preview_fix' );
+/**
+ * Native WordPress preview. The previous value pointed at the Next.js
+ * route FRONT_DOMAIN/preview?postId=, which this theme no longer serves.
+ * Public mail links still use FRONT_DOMAIN (set it to the WP host).
+ */
 function the_preview_fix($link) {
-    return FRONT_DOMAIN . '/preview?postId=' . get_the_ID();
+    return $link;
 }
 
 function callback_get_articles_sorted($request)

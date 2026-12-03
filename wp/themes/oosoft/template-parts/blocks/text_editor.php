@@ -1,0 +1,1 @@
+<div class="oo-wrap oo-prose"><?php echo wp_kses_post(get_sub_field('editor')); ?></div>

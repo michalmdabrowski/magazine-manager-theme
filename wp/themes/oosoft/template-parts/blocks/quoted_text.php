@@ -1,0 +1,1 @@
+<blockquote class="oo-wrap oo-quote"><?php echo wp_kses_post(get_sub_field('text')); ?></blockquote>
