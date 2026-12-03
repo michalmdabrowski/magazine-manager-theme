@@ -1,16 +1,16 @@
 # Motyw Expansja — klasyczny frontend WordPress
 
-Motyw `wp/themes/oosoft` (nazwa w panelu: **Expansja**) renderuje serwis czasopisma w PHP. Zastępuje frontend Next.js z katalogu `app/` (Pages Router, React, MUI). Logika biznesowa — CPT, REST, WooCommerce, maile, GetResponse, własne typy pól ACF — zostaje w dotychczasowych plikach. Szablony czytają te same pola przez `get_field` / `have_rows` / opcje ACF. Eksporty w `wp/acf/` nie były zmieniane.
+To jest motyw WordPress (w panelu: **Expansja**). Korzeń repozytorium jest korzeniem motywu: `style.css` i `functions.php` leżą na górze, więc klon wchodzi wprost do `wp-content/themes/`. Nie ma już katalogów `wp/` ani `wp/themes/`. Szablony czytają te same pola przez `get_field` / `have_rows` / opcje ACF. Pliki w `acf-export/` to dawne `wp/acf/*.json`, przeniesione bez zmiany treści. PHP ich nie ładuje — importuje się je ręcznie w ACF.
 
 Cztery marki z jednego kodu: Logistic Manager, Transport Manager, Production Manager, Smart Business.
 
 ## Instalacja
 
-1. Skopiuj `wp/themes/oosoft` do `wp-content/themes/oosoft` i włącz motyw.
+1. Sklonuj repozytorium do `wp-content/themes/oosoft` (albo innej nazwy katalogu motywu) i włącz je w panelu.
 2. Wtyczki, bez których serwis nie wstanie: **Advanced Custom Fields Pro**, **WooCommerce**, **JWT Auth**, **GetResponse**, **Flexible Invoices (inspire)**.
-3. Skopiuj `wp/themes/oosoft/config.sample.php` jako `config.php` obok `functions.php`. Plik jest w `.gitignore`. Bez niego motyw wstaje z pustymi stałymi (płatności i newsletter nie zadziałają), a `FRONT_DOMAIN` spada do `home_url()`.
+3. Skopiuj `config.sample.php` jako `config.php` obok `functions.php`. Plik jest w `.gitignore`. Bez niego motyw wstaje z pustymi stałymi (płatności i newsletter nie zadziałają), a `FRONT_DOMAIN` spada do `home_url()`.
 4. Ustawienia → Bezpośrednie odnośniki: zapisz strukturę, żeby weszły reguły z `inc/rewrites.php` (magazyn, wydarzenia archiwalne, profil, zamówienie, reset, weryfikacja, wyszukiwarka).
-5. Strona statyczna jako strona główna, menu w lokalizacji `topbar`, import grup ACF z `wp/acf/` tylko jeśli na instancji ich nie ma. Nie nadpisuj produkcji starym JSON-em bez porównania.
+5. Strona statyczna jako strona główna, menu w lokalizacji `topbar`. Grupy ACF importuj z `acf-export/` tylko jeśli na instancji ich nie ma. Nie nadpisuj produkcji tym JSON-em bez porównania.
 
 ## Wybór marki
 
@@ -40,11 +40,11 @@ Reszta plików z zipa (CPT, REST `v2`/`ex`, Woo, maile, ACF JSON, `next.php`) ni
 
 | Plik | Zmiana |
 |---|---|
-| `wp/themes/oosoft/index.php` | Usunięte `wp_redirect` na `wp-admin`. Jest pętla awaryjna. |
-| `wp/themes/oosoft/functions.php` | `config.php` ładuje się tylko, gdy plik istnieje. Potem `inc/config-defaults.php` uzupełnia brakujące stałe pustymi wartościami, żeby brak pliku nie wywracał motywu. Na końcu require `inc/classic.php`. |
-| `wp/themes/oosoft/functions.php` → `the_preview_fix` | Zwraca natywny adres podglądu WordPressa. Wcześniej budował `FRONT_DOMAIN/preview?postId=`. |
-| `wp/themes/oosoft/style.css` | Nagłówek motywu: opis i wersja 2.0.0. |
-| `.gitignore` | Dopisane `wp/themes/oosoft/config.php`. |
+| `index.php` | Usunięte `wp_redirect` na `wp-admin`. Jest pętla awaryjna. |
+| `functions.php` | `config.php` ładuje się tylko, gdy plik istnieje (`__DIR__ . '/config.php'`). Potem `inc/config-defaults.php` uzupełnia brakujące stałe pustymi wartościami, żeby brak pliku nie wywracał motywu. Na końcu require `inc/classic.php`. |
+| `functions.php` → `the_preview_fix` | Zwraca natywny adres podglądu WordPressa. Wcześniej budował `FRONT_DOMAIN/preview?postId=`. |
+| `style.css` | Nagłówek motywu: opis i wersja 2.0.0. |
+| `.gitignore` | Ignoruje `/config.php` w korzeniu motywu. |
 
 Nowe pliki (nie ruszają rejestracji CPT):
 
@@ -98,3 +98,14 @@ Nie było pełnego WordPressa z ACF Pro, WooCommerce, JWT, GetResponse ani Przel
 - kolizja taksonomii `category` na reklamach z kategorią wpisu — bez zmian, jak w oryginale.
 
 Po cutoverze ustaw `FRONT_DOMAIN` i `CMS_SITE` na host WordPressa i wyłącz przebudowę Next w kokpicie.
+
+## Układ katalogu
+
+Repozytorium jest motywem. `require` i `include` używają `__DIR__` albo `get_template_directory()`, więc przeniesienie z `wp/themes/oosoft/` nie zmienia tych ścieżek. Assety nadal idą przez `get_template_directory_uri()`.
+
+Usunięte przy tym przeniesieniu, bo nie należą do motywu:
+
+- katalog `wp/` (został pusty po `git mv`);
+- `.prettierignore` — lista artefaktów prebuildu Next (`menu.json`, `settings.json`), których w motywie nie ma.
+
+Z `.gitignore` wypadły wpisy tylko pod Next (`/.next/`, `/out/`, `app/next-env.d.ts`, Vercel). Zostało ignorowanie `config.php` i zwykłych śmieci lokalnych.
